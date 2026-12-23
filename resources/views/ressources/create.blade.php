@@ -1,10 +1,13 @@
 @extends('layouts.app')
 @section('title', 'Nouvel employé / Nouvelle ressource')
 @section('content')
+<div class="row justify-content-center">     
+    <div class="col-md-8">         
+        <div class="card">             
+            <div class="card-header fw-semibold">                 
+                <i class="bi bi-person-plus me-2"></i>Nouvel employé / Nouvelle ressource             
+            </div>
 
-\<div class="row justify-content-center">     \<div class="col-md-8">         \<div class="card">             \<div class="card-header fw-semibold">                 \<i class="bi bi-person-plus me-2">\</i>                 Nouvel employé / Nouvelle ressource             \</div>
-
-```
         <div class="card-body">
             <div class="alert alert-info">
                 <i class="bi bi-info-circle me-1"></i>
@@ -123,7 +126,5 @@
         </div>
     </div>
 </div>
-```
-
-\</div>
+</div>
 @endsection

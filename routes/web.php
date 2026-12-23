@@ -20,6 +20,7 @@ use App\Http\Controllers\{
 };
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\MissionDepenseController;
+use App\Http\Controllers\Admin\RoleController;
 
 
 // ======================================================
@@ -55,10 +56,16 @@ Route::middleware('auth')->group(function () {
 
     // Administration des comptes utilisateurs - Super Admin uniquement
     Route::middleware('role:Super Admin')->prefix('admin')->name('admin.')->group(function () {
-        Route::get('/users', [UserController::class, 'index'])->name('users.index');
 
-        Route::patch('/users/{user}/toggle-status', [UserController::class, 'toggleStatus'])
-            ->name('users.toggle-status');
+;       Route::get('/roles', [RoleController::class, 'index'])->name('roles.index');
+        Route::patch('/roles/{role}', [RoleController::class, 'update'])->name('roles.update');
+
+
+
+        Route::get('/users', [UserController::class, 'index'])->name('users.index');
+        Route::get('/users/create', [UserController::class, 'create'])->name('users.create');
+        Route::post('/users', [UserController::class, 'store'])->name('users.store');
+        Route::patch('/users/{user}/toggle-status', [UserController::class, 'toggleStatus'])->name('users.toggle-status');
     });
 
 
@@ -226,18 +233,22 @@ Route::middleware('auth')->group(function () {
     ->name('mission-depenses.justificatif')
     ->middleware('permission:mission-depenses.view');
 
-    Route::resource('mission-depenses', MissionDepenseController::class)
-        ->only(['index', 'show'])
-        ->middleware('permission:mission-depenses.view');
-
+    // Création et enregistrement des dépenses
     Route::resource('mission-depenses', MissionDepenseController::class)
         ->only(['create', 'store'])
         ->middleware('permission:mission-depenses.create');
 
+    // Consultation de l'historique et des détails
+    Route::resource('mission-depenses', MissionDepenseController::class)
+        ->only(['index', 'show'])
+        ->middleware('permission:mission-depenses.view');
+
+    // Modification des dépenses
     Route::resource('mission-depenses', MissionDepenseController::class)
         ->only(['edit', 'update'])
         ->middleware('permission:mission-depenses.update');
 
+    // Suppression des dépenses
     Route::resource('mission-depenses', MissionDepenseController::class)
         ->only(['destroy'])
         ->middleware('permission:mission-depenses.delete');

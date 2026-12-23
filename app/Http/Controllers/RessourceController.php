@@ -77,8 +77,8 @@ class RessourceController extends Controller
                 $numero++;
 
                 $nouveauMatricule = 'LD-'
-                    . $validated['annee_fonction']
-                    . str_pad($numero, 3, '0', STR_PAD_LEFT);
+                    . str_pad($numero, 3, '0', STR_PAD_LEFT)
+                    . $validated['annee_fonction'];
 
             } while (
                 DB::table('employees')->where('matricule', $nouveauMatricule)->exists()

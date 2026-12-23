@@ -8,7 +8,21 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
   <style>
     body { background:#f4f6f9; }
-    .sidebar { min-height:100vh; background:#1a2035; width:250px; position:fixed; top:0; left:0; z-index:100; overflow-y:auto; }
+    /* .sidebar { min-height:100vh; background:#1a2035; width:250px; position:fixed; top:0; left:0; z-index:100; overflow-y:auto; } */
+
+    .sidebar {
+        height: 100vh;
+        background: #1a2035;
+        width: 250px;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 100;
+        overflow-y: auto;
+        overflow-x: hidden;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(255,255,255,.35) #1a2035;
+    }
     .sidebar .brand { padding:20px 16px; border-bottom:1px solid rgba(255,255,255,.1); }
     .sidebar .brand h5 { color:#fff; margin:0; font-weight:700; font-size:16px; }
     .sidebar .brand small { color:rgba(255,255,255,.5); font-size:11px; }
@@ -34,7 +48,13 @@
     .filter-bar { background:#fff; border-radius:10px; padding:16px 20px; margin-bottom:20px; box-shadow:0 1px 4px rgba(0,0,0,.06); }
     .empty-state { text-align:center; padding:60px 20px; color:#9ca3af; }
     .empty-state i { font-size:48px; display:block; margin-bottom:16px; }
+    .sidebar .nav-link i { font-size:16px; width:18px; }
+    .sidebar .submenu .nav-link {
+    padding-left: 32px;
+    font-size: 12.5px;
+    }
   </style>
+  
 </head>
 <body>
 
@@ -49,15 +69,45 @@
   <a href="{{ route('dashboard') }}" class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
     <i class="bi bi-grid-1x2-fill"></i> Tableau de bord
   </a>
-  @role('Super Admin')
-      <div class="nav-section">Administration</div>
 
-      <a href="{{ route('admin.users.index') }}"
-        class="nav-link {{ request()->routeIs('admin.users.*') ? 'active' : '' }}">
-          <i class="bi bi-person-gear"></i>
-          Gestion des utilisateurs
-      </a>
-  @endrole
+@role('Super Admin')
+    <div class="nav-section">Administration</div>
+
+    <a href="#menuAdministration"
+       class="nav-link {{ request()->routeIs('admin.users.*', 'admin.roles.*') ? 'active' : '' }}"
+       data-bs-toggle="collapse"
+       role="button"
+       aria-expanded="{{ request()->routeIs('admin.users.*', 'admin.roles.*') ? 'true' : 'false' }}"
+       aria-controls="menuAdministration">
+        <i class="bi bi-person-gear"></i>
+        Administration
+        <i class="bi bi-chevron-down ms-auto"></i>
+    </a>
+
+    <div class="collapse submenu {{ request()->routeIs('admin.users.*', 'admin.roles.*') ? 'show' : '' }}"
+         id="menuAdministration">
+
+        <a href="{{ route('admin.users.index') }}"
+           class="nav-link {{ request()->routeIs('admin.users.index') ? 'active' : '' }}">
+            <i class="bi bi-people"></i>
+            Liste des utilisateurs
+        </a>
+
+        <a href="{{ route('admin.users.create') }}"
+           class="nav-link {{ request()->routeIs('admin.users.create') ? 'active' : '' }}">
+            <i class="bi bi-person-plus"></i>
+            Nouvel utilisateur
+        </a>
+
+        <a href="{{ route('admin.roles.index') }}"
+           class="nav-link {{ request()->routeIs('admin.roles.*') ? 'active' : '' }}">
+            <i class="bi bi-shield-lock"></i>
+            Rôles et permissions
+        </a>
+
+    </div>
+@endrole
+
   @canany(['sites.view', 'ressources.view'])
     <div class="nav-section">Organisation</div>
 
@@ -125,22 +175,59 @@
     </a>
   @endcan
 
-  @canany(['missions.view', 'interventions.view'])
+  @canany(['missions.view', 'missions.create', 'mission-depenses.view', 'mission-depenses.create', 'interventions.view'])
     <div class="nav-section">Support</div>
 
-    @can('missions.view')
-      <a href="{{ route('missions.index') }}"
-         class="nav-link {{ request()->routeIs('missions.*') ? 'active' : '' }}">
-        <i class="bi bi-truck"></i> Missions
-      </a>
-    @endcan
+    <a href="#menuMissions"
+       class="nav-link {{ request()->routeIs('missions.*', 'mission-depenses.*', 'interventions.*') ? 'active' : '' }}"
+       data-bs-toggle="collapse"
+       role="button"
+       aria-expanded="{{ request()->routeIs('missions.*', 'mission-depenses.*', 'interventions.*') ? 'true' : 'false' }}"
+       aria-controls="menuMissions">
+      <i class="bi bi-truck"></i>
+      Missions
+      <i class="bi bi-chevron-down ms-auto"></i>
+    </a>
 
-    @can('interventions.view')
-      <a href="{{ route('interventions.index') }}"
-         class="nav-link {{ request()->routeIs('interventions.*') ? 'active' : '' }}">
-        <i class="bi bi-tools"></i> Interventions
-      </a>
-    @endcan
+    <div class="collapse submenu {{ request()->routeIs('missions.*', 'mission-depenses.*', 'interventions.*') ? 'show' : '' }}"
+         id="menuMissions">
+
+      @can('missions.view')
+        <a href="{{ route('missions.index') }}"
+           class="nav-link {{ request()->routeIs('missions.index', 'missions.show', 'missions.edit') ? 'active' : '' }}">
+          <i class="bi bi-list-ul"></i> Liste des missions
+        </a>
+      @endcan
+
+      @can('missions.create')
+        <a href="{{ route('missions.create') }}"
+           class="nav-link {{ request()->routeIs('missions.create') ? 'active' : '' }}">
+          <i class="bi bi-plus-circle"></i> Nouvelle mission
+        </a>
+      @endcan
+
+      @can('mission-depenses.view')
+        <a href="{{ route('mission-depenses.index') }}"
+           class="nav-link {{ request()->routeIs('mission-depenses.index', 'mission-depenses.show', 'mission-depenses.edit') ? 'active' : '' }}">
+          <i class="bi bi-cash-stack"></i> Historique des dépenses
+        </a>
+      @endcan
+
+      @can('mission-depenses.create')
+        <a href="{{ route('mission-depenses.create') }}"
+           class="nav-link {{ request()->routeIs('mission-depenses.create') ? 'active' : '' }}">
+          <i class="bi bi-plus-circle"></i> Nouvelle dépense
+        </a>
+      @endcan
+
+      @can('interventions.view')
+        <a href="{{ route('interventions.index') }}"
+           class="nav-link {{ request()->routeIs('interventions.*') ? 'active' : '' }}">
+          <i class="bi bi-tools"></i> Interventions
+        </a>
+      @endcan
+
+    </div>
   @endcanany
 
   @canany(['equipements.view', 'ressources.view', 'interventions.view'])

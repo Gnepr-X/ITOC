@@ -269,7 +269,9 @@
                         @if($a->equipement)
                             <div class="equip-list">
                                 <strong>{{ $a->equipement->code_inventaire ?? 'Code non renseigné' }}</strong>
-                                — {{ $a->equipement->designation ?? 'Désignation non renseignée' }}
+                                — {{ $a->equipement->designation ?? 'Désignation non renseignée' }} 
+                                {{ $a->equipement->modele ?? 'Modèle non renseigné' }} 
+                                {{ $a->equipement->numero_serie ?? 'SN' }}
                             </div>
                         @else
                             <div class="equip-list">

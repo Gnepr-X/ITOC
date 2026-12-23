@@ -73,7 +73,7 @@ class MissionDepenseController extends Controller
             ->orderBy('nom')
             ->get();
 
-        $techniciens = Employee::where('actif', true)
+        $techniciens = Employee::where('statut', 'actif')
             ->orderBy('nom')
             ->get();
 
