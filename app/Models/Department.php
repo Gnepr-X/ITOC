@@ -20,10 +20,10 @@ class Department extends Model
         'actif' => 'boolean',
     ];
 
-    public function ressources()
-    {
-        return $this->hasMany(Ressource::class);
-    }
+public function ressources()
+{
+    return $this->hasMany(Ressource::class, 'departement', 'nom');
+}
     public function employees()
     {
         return $this->hasMany(Employee::class);

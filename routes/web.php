@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\{
     DashboardController,
+    DepartmentController,
     SiteController,
     RessourceController,
     EquipementController,
@@ -73,6 +74,37 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/', [DashboardController::class, 'index'])
         ->name('dashboard');
+
+
+    // ==================================================
+    // DEPARTEMENTS
+    // ==================================================
+
+    Route::get('departments', [DepartmentController::class, 'index'])
+        ->name('departments.index')
+        ->middleware('permission:departments.view');
+
+    Route::get('departments/create', [DepartmentController::class, 'create'])
+        ->name('departments.create')
+        ->middleware('permission:departments.create');
+
+    Route::post('departments', [DepartmentController::class, 'store'])
+        ->name('departments.store')
+        ->middleware('permission:departments.create');
+
+    Route::get('departments/{department}/edit', [DepartmentController::class, 'edit'])
+        ->name('departments.edit')
+        ->middleware('permission:departments.update');
+
+    Route::put('departments/{department}', [DepartmentController::class, 'update'])
+        ->name('departments.update')
+        ->middleware('permission:departments.update');
+
+    Route::patch('departments/{department}/toggle-active', [DepartmentController::class, 'toggleActive'])
+        ->name('departments.toggle-active')
+        ->middleware('permission:departments.update');
+
+        
 
     // ==================================================
     // SITES

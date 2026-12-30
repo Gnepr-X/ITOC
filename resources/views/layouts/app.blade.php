@@ -108,20 +108,26 @@
     </div>
 @endrole
 
-  @canany(['sites.view', 'ressources.view'])
-    <div class="nav-section">Organisation</div>
+  @canany(['sites.view', 'ressources.view', 'departments.view'])
+      <div class="nav-section">Organisation</div>
 
-    @can('sites.view')
-      <a href="{{ route('sites.index') }}" class="nav-link {{ request()->routeIs('sites.*') ? 'active' : '' }}">
-        <i class="bi bi-building"></i> Sites & Localités
-      </a>
-    @endcan
+      @can('sites.view')
+        <a href="{{ route('sites.index') }}" class="nav-link {{ request()->routeIs('sites.*') ? 'active' : '' }}">
+          <i class="bi bi-building"></i> Sites & Localités
+        </a>
+      @endcan
 
-    @can('ressources.view')
-      <a href="{{ route('ressources.index') }}" class="nav-link {{ request()->routeIs('ressources.*') ? 'active' : '' }}">
-        <i class="bi bi-people-fill"></i> Ressources
-      </a>
-    @endcan
+      @can('departments.view')
+        <a href="{{ route('departments.index') }}" class="nav-link {{ request()->routeIs('departments.*') ? 'active' : '' }}">
+          <i class="bi bi-diagram-3"></i> Départements
+        </a>
+      @endcan
+
+      @can('ressources.view')
+        <a href="{{ route('ressources.index') }}" class="nav-link {{ request()->routeIs('ressources.*') ? 'active' : '' }}">
+          <i class="bi bi-people-fill"></i> Ressources
+        </a>
+      @endcan
   @endcanany
 
   @canany(['equipements.view', 'attributions.view', 'restitutions.view', 'stocks.view'])

@@ -44,6 +44,7 @@ class RolePermissionSeeder extends Seeder
             'missions.view', 'missions.create', 'missions.update', 'missions.delete', 'missions.approve',
             'mission-depenses.view', 'mission-depenses.create',
             'mission-depenses.update', 'mission-depenses.delete',
+	    'departments.view', 'departments.create', 'departments.update',
         ];
 
         // Technicien IT : interventions, missions et crÃƒÂ©ation des dÃƒÂ©penses

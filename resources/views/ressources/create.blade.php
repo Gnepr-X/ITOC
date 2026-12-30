@@ -60,9 +60,9 @@
                                 class="form-select @error('department_id') is-invalid @enderror" required>
                             <option value="">Sélectionner un département...</option>
                             @foreach($departements as $departement)
-                                <option value="{{ $departement->id }}"
+                                <option value="{{ $departement->id }}"  
                                     {{ old('department_id') == $departement->id ? 'selected' : '' }}>
-                                    {{ $departement->nom }}
+                                    {{ $departement->code }} — {{ $departement->nom }}
                                 </option>
                             @endforeach
                         </select>
